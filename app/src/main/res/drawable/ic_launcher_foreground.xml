@@ -1,30 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App-Icon: 3x3-Buchstabengitter, diagonal markiert ist "WAL" (wie ein gefundenes Wort). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="85.84757"
-                android:endY="92.4963"
-                android:startX="42.9492"
-                android:startY="49.59793"
-                android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
+    <!-- Karte wie das Spielfeld -->
     <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
-        android:strokeWidth="1"
-        android:strokeColor="#00000000" />
+        android:pathData="M40,31H68A9,9 0,0 1,77 40V68A9,9 0,0 1,68 77H40A9,9 0,0 1,31 68V40A9,9 0,0 1,40 31Z"
+        android:fillColor="#FFFFFFFF"
+        android:strokeWidth="0.8"
+        android:strokeColor="#FFE3DED3" />
+    <!-- Markierung des gefundenen Worts -->
+    <path
+        android:pathData="M40,40L68,68"
+        android:strokeWidth="12.5"
+        android:strokeColor="#663D6BE0"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M57,35.5L51.4,35.5L51.4,44.5L57,44.5 M51.4,40L56.2,40 M65.2,35.5L65.2,44.5 M71,35.5L65.2,40.4 M67.1,39.1L71,44.5 M36.4,49.5L43.6,49.5 M40,49.5L40,58.5 M65,58.5L65,49.5L71,58.5L71,49.5 M37,63.5L37,72.5 M43,63.5L43,72.5 M37,68L43,68 M51,63.5L57,63.5L51,72.5L57,72.5"
+        android:strokeWidth="2.1"
+        android:strokeColor="#FFA3A7AE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M35.2,35.5L37.6,44.5L40,38.88L42.4,44.5L44.8,35.5 M50.2,58.5L54,49.5L57.8,58.5 M51.8,55.4L56.2,55.4 M65.6,63.5L65.6,72.5L71,72.5"
+        android:strokeWidth="2.1"
+        android:strokeColor="#FF22252B"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>
