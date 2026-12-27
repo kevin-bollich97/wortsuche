@@ -1,3 +1,14 @@
 <resources>
-    <string name="app_name">wortsuche</string>
+    <string name="app_name">Wortsuche</string>
+    <string name="new_game">Neues Spiel</string>
+    <string name="new_game_two_lines">Neues\nSpiel</string>
+    <string name="category_label">Kategorie ▾</string>
+    <string name="category_label_random">Zufällige Kategorie ▾</string>
+    <string name="choose_category">Kategorie wählen</string>
+    <string name="random_category_item">Zufällig (alle Kategorien)</string>
+    <string name="status_progress">%1$d von %2$d gefunden</string>
+    <string name="status_done">Geschafft! Alle Wörter gefunden.</string>
+    <string name="win_title">Level geschafft!</string>
+    <string name="win_text">Alle %1$d Wörter gefunden.</string>
+    <string name="next">Weiter</string>
 </resources>

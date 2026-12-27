@@ -4,12 +4,23 @@ Android-Wortsuchspiel (Kotlin, Package `de.bollich.wortsuche`, minSdk 33).
 
 ## Design-Entscheidungen
 - UI: klassische Views (kein Compose). Spielfeld = eine Custom View mit Canvas-Zeichnung.
-- Wörter: feste Themenlisten als kleine Textdateien in `app/src/main/assets/`.
-- Gitter: fest 10×10.
+- Keine AndroidX-/Material-Bibliotheken: plain `android.app.Activity`, Plattform-Theme, Form-Drawables für Knöpfe/Karten.
+- Wörter: Kategorien als Textdateien in `app/src/main/assets/themen/<key>.txt`.
+  Erste Zeile `# Anzeigetitel`, danach ein Wort pro Zeile (3–10 Buchstaben, nur Buchstaben, keine Duplikate, mind. 30 Wörter).
+  `CategoryFilesTest` prüft diese Regeln. Neue Kategorie = einfach neue Datei anlegen.
+- Kategorien werden lazy geladen: beim Start nur die Titelzeile, die Wörter erst wenn die Kategorie gespielt wird.
+- Standard ist „Zufällig“: Mischbeutel (in SharedPreferences), jede Kategorie kommt einmal dran, bevor sich eine wiederholt.
+  Alternativ kann eine feste Kategorie gewählt werden.
+- Gitter: Hochformat, passt sich dem Gerät an (`MainActivity.gridDimensions`). Spalten so, dass jede Zelle
+  mind. 38 dp × Schriftfaktor (max. 1,3) breit ist (7–10 Spalten), Zeilen im Verhältnis 3:4, begrenzt durch die freie Höhe.
+  Normal ≈ 9×12, große Schrift ≈ 7×9. Wortanzahl = Felder / 12 (6–10). Keine Schwierigkeitsstufen.
 - Umlaute (Ä, Ö, Ü) und ß bleiben als eigene Buchstaben im Gitter (keine Umschreibung zu AE/OE/UE/SS).
 - Richtungen: alle 8 (horizontal, vertikal, diagonal, jeweils auch rückwärts).
 - Oben über dem Gitter: Liste der zu findenden Wörter; gefundene Wörter werden durchgestrichen.
 - Auswahl per Wischen vom ersten zum letzten Buchstaben (rastet auf eine der 8 Richtungen ein).
+- Rundenende: Pop-up „Level geschafft!“ mit „Weiter“ → nächste Runde. Keine Punkte, Zähler oder Level-Nummern.
+  Dazu ein kurzes Feuerwerk (`FireworksView`): ~2 s, feste Partikelzahl, Positionen analytisch aus der Zeit,
+  keine Allokation pro Frame, danach kein Neuzeichnen mehr; entfällt bei ausgeschalteten System-Animationen.
 
 ## Regeln
 
@@ -25,3 +36,18 @@ Das Spiel soll möglichst wenig Leistung vom Gerät fordern (CPU, GPU, RAM, Akku
 - Keine aufwändigen Animationen, Schatten oder Blur-Effekte; wenn Animation, dann kurz und sparsam.
 - Wortlisten klein und effizient laden (einmalig, nicht bei jeder Runde neu parsen).
 - Keine Hintergrund-Services, kein Netzwerk, keine Tracking-/Analytics-SDKs.
+
+### Große Schrift / Anzeigegröße
+Die App muss bei maximaler Schriftgröße (200 %) UND maximaler Anzeigegröße spielbar bleiben – das Gitter hat Vorrang.
+- Textgrößen nie fest in XML, sondern per `setCappedTextSize` / `setAutoShrinkTextSize` / `Resources.cappedSp` (`TextScale.kt`): folgt der System-Schrift, max. 150 %.
+- Einzeilige Kopfzeilen-Texte schrumpfen automatisch statt umzubrechen; die Wortliste darf max. ~22 % der Bildschirmhöhe belegen.
+- Knöpfe immer mit Text (Zielgruppe auch ältere Menschen), keine reinen Symbol-Knöpfe.
+  „Neues Spiel“ oben rechts: max. ~40 % Breite; passt es mit Symbol nicht in eine Zeile, ohne Symbol zweizeilig („Neues / Spiel“).
+- Testen: `adb shell settings put system font_scale 2.0` und `adb shell wm density 560` (danach zurücksetzen: `font_scale 1.0`, `wm density reset`).
+
+### Sicherheit & Dauerbetrieb
+- Keine Berechtigungen (insbesondere kein INTERNET). Nur die Launcher-Activity ist exportiert.
+- Gespeichert werden nur unkritische Spieldaten (Kategorie-Wahl, Mischbeutel) in SharedPreferences.
+- `launchMode="singleTask"`: immer genau eine Activity-Instanz.
+- Dialoge in `onDestroy` schließen; keine statischen Referenzen auf Activity/Views.
+- Stresstest: `adb shell monkey -p de.bollich.wortsuche --pct-nav 0 --pct-majornav 0 --pct-syskeys 0 -v 20000`, Speicher vorher/nachher mit `dumpsys meminfo` vergleichen.
