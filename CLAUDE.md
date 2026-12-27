@@ -51,3 +51,11 @@ Die App muss bei maximaler Schriftgröße (200 %) UND maximaler Anzeigegröße s
 - `launchMode="singleTask"`: immer genau eine Activity-Instanz.
 - Dialoge in `onDestroy` schließen; keine statischen Referenzen auf Activity/Views.
 - Stresstest: `adb shell monkey -p de.bollich.wortsuche --pct-nav 0 --pct-majornav 0 --pct-syskeys 0 -v 20000`, Speicher vorher/nachher mit `dumpsys meminfo` vergleichen.
+
+### Release
+- GitHub Action `.github/workflows/release.yml`: Tag `v*` pushen (z. B. `git tag v1.0.0 && git push origin v1.0.0`)
+  → Tests, signierte Release-APK, GitHub-Release mit `wortsuche-vX.Y.Z.apk`.
+- versionName = Tag ohne „v“, versionCode = Lauf-Nummer der Action (steigt automatisch).
+- Signatur über Secrets `SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`.
+  Der Schlüssel liegt nur lokal außerhalb des Repos und darf nie committet werden. Ohne denselben Schlüssel keine Updates.
+- Lokal ohne diese Umgebungsvariablen wird unsigniert gebaut (normaler Entwicklungs-Build bleibt unverändert).
